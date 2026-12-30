@@ -348,7 +348,7 @@ Build from source to track the latest `main`, produce a leaner lexical-only bina
 or develop.
 
 **Prerequisites:** a **Rust toolchain** (stable, via [rustup](https://rustup.rs);
-edition 2021, Rust 1.56+) and a **C toolchain** for the native deps (bundled SQLite
+edition 2021, Rust 1.89+) and a **C toolchain** for the native deps (bundled SQLite
 plus the ONNX runtime for semantic search). macOS: Xcode Command Line Tools
 (`xcode-select --install`); Debian/Ubuntu: `build-essential`. Building fetches
 crates from crates.io the first time; after that a clean build is offline.

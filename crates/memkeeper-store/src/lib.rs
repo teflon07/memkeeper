@@ -7014,7 +7014,9 @@ fn decode_hex_blob(value: &str, line_number: usize) -> Result<Vec<u8>> {
     }
     value
         .as_bytes()
-        .chunks_exact(2)
+        .as_chunks::<2>()
+        .0
+        .iter()
         .map(|chunk| {
             let high = hex_nibble(chunk[0], line_number)?;
             let low = hex_nibble(chunk[1], line_number)?;
@@ -8650,7 +8652,7 @@ fn semantic_candidates_late_interaction(
             .filter(|blob| blob.len() == embedding.len() * 4)
             .map_or(2.0_f64, |blob| {
                 let mut sum = 0.0_f64;
-                for (chunk, query_value) in blob.chunks_exact(4).zip(embedding) {
+                for (chunk, query_value) in blob.as_chunks::<4>().0.iter().zip(embedding) {
                     let doc_value = f32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]);
                     sum += f64::from(query_value - doc_value).powi(2);
                 }
@@ -10395,7 +10397,9 @@ fn embedding_to_blob(embedding: &[f32]) -> Vec<u8> {
 
 #[cfg(feature = "semantic")]
 fn blob_to_embedding(blob: &[u8]) -> Vec<f32> {
-    blob.chunks_exact(4)
+    blob.as_chunks::<4>()
+        .0
+        .iter()
         .map(|chunk| f32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]))
         .collect()
 }

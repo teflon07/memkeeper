@@ -8,6 +8,11 @@ schema and wire protocol.
 
 ## [Unreleased]
 
+### Security
+- Updated bundled SQLite (`rusqlite` 0.41), `rustls`, `rustls-webpki`,
+  `serde_json`, `url` and the bundled root certificates to versions with fixes for
+  known advisories. Building from source now needs Rust 1.89 or newer.
+
 ### Added
 - **Bounded MaxSim shortlist (opt-in).** Late-interaction selection can now be
   capped: `maxsim_shortlist` on `search`/`pack` requests (daemon default via
