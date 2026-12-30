@@ -658,7 +658,7 @@ fn print_schema(schema: &CommandSchema) {
     if !optional.is_empty() {
         println!("Optional:");
         for f in &optional {
-            let default = f.default.map(|d| format!("[={d}] ")).unwrap_or_default();
+            let default = f.default.map_or_else(String::new, |d| format!("[={d}] "));
             println!(
                 "  {:<name_w$}  {:<type_w$}  {}{}",
                 f.name,

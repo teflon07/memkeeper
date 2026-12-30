@@ -144,8 +144,7 @@ fn serialize_serve_request_line(envelope: &ServeRequestEnvelope) -> String {
     let store_path = envelope
         .store_path
         .as_ref()
-        .map(|path| path.to_string_lossy().into_owned())
-        .unwrap_or_default();
+        .map_or_else(String::new, |path| path.to_string_lossy().into_owned());
     format!(
         "{{\"protocol_version\":\"memkeeper.v0.1\",\"request_id\":{},\"command\":{},\
          \"store_path\":{},\"payload\":{}}}\n",
