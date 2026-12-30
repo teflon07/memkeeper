@@ -35,7 +35,7 @@ semantic = ["embed", "memkeeper-embed/local"]
 api = ["embed", "memkeeper-embed/api"]
 
 [dev-dependencies]
-rusqlite = { version = "0.39.0", features = ["bundled"] }
+rusqlite = { version = "0.41.0", features = ["bundled"] }
 tempfile = "3"
 serde_json = "1.0"
 

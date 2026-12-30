@@ -234,14 +234,13 @@ fn build_injected_recall_request(
     }
     let latency_fields = latency_ms
         .filter(|latency| latency.is_finite() && *latency >= 0.0)
-        .map(|latency| {
+        .map_or_else(String::new, |latency| {
             format!(
                 ",\"batch_id\":{},\"latency_ms\":{latency},\"latency_source\":{}",
                 json_string(&hook_recall_batch_id()),
                 json_string("memkeeper_rust_hook")
             )
-        })
-        .unwrap_or_default();
+        });
     Some(format!(
         "{{\"protocol_version\":\"memkeeper.v0.1\",\"request_id\":\"hook-recall-log\",\
          \"command\":\"recall-log\",\"store_path\":{},\"payload\":{{\"source\":\"hook\",\

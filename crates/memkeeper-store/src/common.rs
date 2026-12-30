@@ -251,7 +251,7 @@ impl Sha256 {
                 self.buffer_len = 0;
             }
         }
-        for chunk in input.chunks_exact(64) {
+        for chunk in input.as_chunks::<64>().0 {
             sha256_compress(&mut self.h, chunk);
         }
         let remainder = input.len() % 64;
