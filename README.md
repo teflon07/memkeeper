@@ -103,6 +103,8 @@ your client's MCP config at the **native binary** (no Python, no extra deps):
 The agent calls `remember` to capture a durable fact and `search` to recall it later,
 across separate sessions, with the same retrieval as the CLI.
 
+OpenClaw has its own setup steps: see [docs/openclaw.md](docs/openclaw.md).
+
 <p align="center">
   <img src="assets/mcp.gif" alt="memkeeper over MCP: an agent connects, calls remember to store a fact, then in a later session calls search and recalls it via semantic retrieval" width="820" />
 </p>
